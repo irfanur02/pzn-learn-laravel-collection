@@ -400,4 +400,20 @@ class CollectionTest extends TestCase
         $result = $collection->sortDesc();
         $this->assertEqualsCanonicalizing([9,8,7,6,5,4,3,2,1], $result->all());
     }
+
+    public function testAggregate()
+    {
+        $collection = collect([1,2,3,4,5,6,7,8,9]);
+        $result = $collection->sum();
+        $this->assertEqualsCanonicalizing(45, $result);
+
+        $result = $collection->avg();
+        $this->assertEqualsCanonicalizing(5, $result);
+
+        $result = $collection->max();
+        $this->assertEqualsCanonicalizing(9, $result);
+
+        $result = $collection->min();
+        $this->assertEqualsCanonicalizing(1, $result);
+    }
 }
