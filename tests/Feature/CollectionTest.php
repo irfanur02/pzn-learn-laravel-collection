@@ -159,4 +159,12 @@ class CollectionTest extends TestCase
         });
         $this->assertEqualsCanonicalizing(["Coding", "Gaming", "Reading", "Writing"], $result->all());
     }
+
+    public function testStringRepresentation()
+    {
+        $collection = collect(["muhammad", "irfanur", "rochman"]);
+
+        $this->assertEquals("muhammad-irfanur-rochman", $collection->join("-"));
+        $this->assertEquals("muhammad-irfanur_rochman", $collection->join("-", "_"));
+    }
 }
