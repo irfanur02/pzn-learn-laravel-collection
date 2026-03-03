@@ -140,4 +140,23 @@ class CollectionTest extends TestCase
         $result = $collection->collapse();
         $this->assertEqualsCanonicalizing([1,2,3,4,5,6,7,8,9], $result->all());
     }
+
+    public function testFlatMap()
+    {
+        $collection = collect([
+            [
+                "name" => "irfanur",
+                "hobbies" => ["Coding", "Gaming"]
+            ],
+            [
+                "name" => "rochman",
+                "hobbies" => ["Reading", "Writing"]
+            ]
+        ]);
+        $result = $collection->flatMap(function ($item) {
+            $hobbies = $item["hobbies"];
+            return $hobbies;
+        });
+        $this->assertEqualsCanonicalizing(["Coding", "Gaming", "Reading", "Writing"], $result->all());
+    }
 }
