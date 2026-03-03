@@ -391,4 +391,13 @@ class CollectionTest extends TestCase
             return $value == 8;
         }));
     }
+
+    public function testOrdering()
+    {
+        $collection = collect([5,6,4,7,3,8,2,9,1]);
+        $result = $collection->sort();
+        $this->assertEqualsCanonicalizing([1,2,3,4,5,6,7,8,9], $result->all());
+        $result = $collection->sortDesc();
+        $this->assertEqualsCanonicalizing([9,8,7,6,5,4,3,2,1], $result->all());
+    }
 }
