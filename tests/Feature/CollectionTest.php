@@ -416,4 +416,16 @@ class CollectionTest extends TestCase
         $result = $collection->min();
         $this->assertEqualsCanonicalizing(1, $result);
     }
+
+    public function testReduce()
+    {
+        $collection = collect([1,2,3,4,5,6,7,8,9]);
+        $result = $collection->reduce(function ($carry, $item) {
+            // iterasi 1 reduce(1,2) = 3
+            // iterasi 2 reduce(3,3) = 6
+            // iterasi 3 reduce(6,4) = 10
+            return $carry + $item;
+        });
+        $this->assertEqualsCanonicalizing(45, $result);
+    }
 }
