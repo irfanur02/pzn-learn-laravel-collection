@@ -117,4 +117,16 @@ class CollectionTest extends TestCase
 
         $this->assertEquals([1,2,3,4,5,6], $collection3->all());
     }
+
+    public function testCombine()
+    {
+        $collection1 = collect(["name", "country"]);
+        $collection2 = collect(["irfanur", "indonesia"]);
+        $collection3 = $collection1->combine($collection2);
+
+        $this->assertEqualsCanonicalizing([
+            "name" => "irfanur",
+            "country" => "indonesia"
+        ], $collection3->all());
+    }
 }
