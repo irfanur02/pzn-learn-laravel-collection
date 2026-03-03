@@ -50,4 +50,20 @@ class CollectionTest extends TestCase
         $result = $collection->mapInto(Person::class);
         $this->assertEquals([new Person('Eko')], $result->all());
     }
+
+    public function mapSpread()
+    {
+        $collection = collect([
+            ["muhamaad", "irfan"],
+            ["nur", "rochman"],
+        ]);
+        $result = $collection->mapSpread(function ($firstName, $lastName) {
+            $fullName = $firstName . ' ' . $lastName;
+            return new Person($fullName);
+        });
+        $this->assertEquals([
+            new Person("muhammad irfan"),
+            new Person("nur rochman"),
+        ]);
+    }
 }
