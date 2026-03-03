@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Data\Person;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Collection;
@@ -41,5 +42,12 @@ class CollectionTest extends TestCase
             return $item * 2;
         });
         $this->assertEqualsCanonicalizing([2,4,6], $result->all());
+    }
+
+    public function mapInto()
+    {
+        $collection = collect(['Eko']);
+        $result = $collection->mapInto(Person::class);
+        $this->assertEquals([new Person('Eko')], $result->all());
     }
 }
