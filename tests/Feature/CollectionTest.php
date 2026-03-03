@@ -191,6 +191,25 @@ class CollectionTest extends TestCase
             return $value % 2 == 0;
         });
 
-        $this->assertEqualsCanonicalizing([2,4,6,8], result->all());
+        $this->assertEqualsCanonicalizing([2,4,6,8,10], $result->all());
+    }
+
+    public function testPartition()
+    {
+        $collection = collect([
+            "irfan" => 100,
+            "budi" => 80,
+            "joko" => 90,
+        ]);
+        [$result1, $result2] = $collection->partition(function ($value, $key) {
+            return $value >= 90;
+        });
+        $this->assertEqualsCanonicalizing([
+            "irfan" => 100,
+            "joko" => 90,
+        ], $result1->all());
+        $this->assertEqualsCanonicalizing([
+            "budi" => 80,
+        ], $result2->all());
     }
 }
