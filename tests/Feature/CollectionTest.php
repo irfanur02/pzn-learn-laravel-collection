@@ -66,4 +66,33 @@ class CollectionTest extends TestCase
             new Person("nur rochman"),
         ]);
     }
+
+    public function mapToGroups()
+    {
+        $collection = collect([
+            [
+                'name' => 'irfanur',
+                'departement' => 'IT'
+            ],
+            [
+                'name' => 'rochman',
+                'departement' => 'IT'
+            ],
+            [
+                'name' => 'budi',
+                'departement' => 'HR'
+            ]
+        ]);
+
+        $result = $collection->mapToGroups(function ($person) {
+            return [
+                $person['departement'] => $person['name']
+            ];
+        });
+
+        $this->assertEquals([
+            'IT' => collect(['irfanur', 'rochman']),
+            'HR' => collect(['budi']),
+        ], $result->all());
+    }
 }
