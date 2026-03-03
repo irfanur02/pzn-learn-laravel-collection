@@ -221,4 +221,65 @@ class CollectionTest extends TestCase
             return $value == "irfanur";
         }));
     }
+
+    public function testGrouping()
+    {
+        $collection = collect([
+            [
+                'name' => 'irfanur',
+                'departement' => 'IT'
+            ],
+            [
+                'name' => 'rochman',
+                'departement' => 'IT'
+            ],
+            [
+                'name' => 'budi',
+                'departement' => 'HR'
+            ]
+        ]);
+
+        $result = $collection->groupBy("departement");
+        $this->assertEquals([
+            "IT" => collect([
+                [
+                    'name' => 'irfanur',
+                    'departement' => 'IT'
+                ],
+                [
+                    'name' => 'rochman',
+                    'departement' => 'IT'
+                ]
+            ]),
+            "HR" => collect([
+                [
+                    'name' => 'budi',
+                    'departement' => 'HR'
+                ]
+            ])
+        ], $result->all());
+
+        $result = $collection->groupBy(function ($value, $key) {
+            return strtolower($value["departement"]);
+        });
+
+        $this->assertEquals([
+            "it" => collect([
+                [
+                    'name' => 'irfanur',
+                    'departement' => 'IT'
+                ],
+                [
+                    'name' => 'rochman',
+                    'departement' => 'IT'
+                ]
+            ]),
+            "hr" => collect([
+                [
+                    'name' => 'budi',
+                    'departement' => 'HR'
+                ]
+            ])
+        ], $result->all());
+    }
 }
