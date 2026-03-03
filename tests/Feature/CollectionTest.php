@@ -167,4 +167,30 @@ class CollectionTest extends TestCase
         $this->assertEquals("muhammad-irfanur-rochman", $collection->join("-"));
         $this->assertEquals("muhammad-irfanur_rochman", $collection->join("-", "_"));
     }
+
+    public function testFilter()
+    {
+        $collection = collect([
+            "irfan" => 100,
+            "budi" => 80,
+            "joko" => 90,
+        ]);
+        $result = $collection->filter(function ($value, $key) {
+            return $value >= 90;
+        });
+        $this->assertEquals([
+            "irfan" => 100,
+            "joko" => 90,
+        ], $result->all());
+    }
+
+    public function testFilterIndex()
+    {
+        $collection = collect([1,2,3,4,5,6,7,8,9,10]);
+        $result = $collection->filter(function ($value, $key) {
+            return $value % 2 == 0;
+        });
+
+        $this->assertEqualsCanonicalizing([2,4,6,8], result->all());
+    }
 }
